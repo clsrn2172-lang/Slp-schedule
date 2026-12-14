@@ -39,7 +39,7 @@ svg{width:20px;height:20px;flex:none;vertical-align:middle}
 .app-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .header-inner,.nav-inner,main{width:min(1280px,100% - 64px);margin:auto}
 .header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.identity,.head-actions,.action,.tabs,.install,.weekday-control{display:flex;align-items:center;gap:9px}
+.identity,.head-actions,.action,.tabs,.weekday-control{display:flex;align-items:center;gap:9px}
 .mark{width:43px;height:43px;background:#087c66;color:white;border-radius:13px;display:grid;place-items:center;flex:none}
 .mark svg{width:25px;height:25px}
 h1{font-size:1.34rem;letter-spacing:-.055em}
@@ -116,9 +116,6 @@ main{padding:26px 0 45px}
 .agenda-text strong{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .agenda-text span,.muted,.empty{font-size:.83rem;color:var(--muted)}
 .empty{padding:8px 0}
-.install-card{background:var(--violet-soft);border-color:transparent}
-.install-card p{margin-bottom:11px}
-.install-card .control{width:100%}
 .calendar-card .card-head{flex-wrap:wrap}
 .calendar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 12px 12px}
 .calendar-weekday{text-align:center;padding:8px 0;background:var(--soft);font-size:.83rem;color:var(--muted)}
@@ -135,12 +132,39 @@ main{padding:26px 0 45px}
 .badge{display:inline-flex;align-items:center;border-radius:20px;padding:3px 8px;background:var(--brand-soft);color:var(--brand-strong);font-size:.76rem;font-weight:750}
 .badge.warning,.record .alert{background:var(--rose-soft);color:var(--rose)}
 .absence-entry p+p{margin-top:4px}
+.absence-dates{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.absence-date{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:.76rem;font-weight:750;line-height:1.5;padding:2px 6px 2px 3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.absence-date-no{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--brand);color:var(--brand-strong);font-size:.66rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.absence-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.absence-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:5px;text-align:left;padding:2px 0;min-height:34px;touch-action:manipulation}
+.absence-toggle strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.absence-caret{color:var(--muted);font-size:.75rem;line-height:1;transition:transform .15s}
+.absence-toggle[aria-expanded=true] .absence-caret{transform:rotate(90deg)}
+.absence-badges{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;flex:none}
+.badge.made{background:var(--violet-soft);color:var(--violet)}
+.slot-clear{flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:750;line-height:1;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 11px;min-height:34px;min-width:44px;touch-action:manipulation}
+.slot-clear:hover,.slot-clear:focus-visible{background:var(--rose-soft);border-color:var(--rose);color:var(--rose)}
+.absence-detail{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);display:grid;gap:8px}
+.absence-detail .field-label{font-size:.82rem;font-weight:750;color:var(--muted)}
+.make-grid{display:grid;gap:6px}
+.make-slot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.make-index{white-space:nowrap;font-size:.78rem}
+.make-slot input[type=date]{min-height:40px;min-width:0;width:100%;padding:4px 6px;font-size:.83rem}
+.make-tools{display:flex;align-items:center;gap:4px;flex:none}
+.make-done{font-style:normal;font-size:.72rem;font-weight:750;color:var(--brand-strong);background:var(--brand-soft);border-radius:20px;padding:3px 7px;white-space:nowrap}
+.make-slot.done input[type=date]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-strong)}
+.absence-actions{display:flex;justify-content:flex-end}
+.absence-actions .control{min-height:40px}
 .record textarea{margin-top:8px}
 .record .control{min-height:36px}
 .record-actions{display:flex;gap:5px;flex-shrink:0}
 .record .row .muted{overflow-wrap:anywhere}
 dialog{border:1px solid var(--line);border-radius:16px;color:var(--text);background:var(--paper);width:min(500px,100% - 26px);max-height:calc(100dvh - 25px);padding:0;box-shadow:0 15px 60px #0a211e30}
 #event-dialog{overflow:hidden}
+#confirm-dialog .dialog-body{gap:6px}
+#confirm-dialog .dialog-foot{gap:8px;flex-wrap:wrap;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#confirm-dialog .dialog-foot .control{min-width:88px;min-height:44px}
+#confirm-dialog .control.danger{background:var(--rose);border-color:var(--rose);color:var(--paper)}
 #event-form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
 #event-form .dialog-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #event-form .dialog-foot{flex-wrap:wrap;padding-bottom:max(14px,env(safe-area-inset-bottom))}
@@ -161,17 +185,16 @@ input,textarea,select{width:100%;min-width:0;color:var(--text);background:var(--
 textarea{resize:vertical;min-height:56px}
 fieldset{margin:0;padding:0;border:0}
 legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
-.palette{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+.palette{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}
 .swatch{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:6px;background:var(--event-bg);color:var(--event-text);border:1px solid var(--event-edge);padding:0}
 .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:1px}
 .swatch svg{width:15px;height:15px}
 .form-error{color:var(--rose);font-size:.85rem}
-.settings-buttons{display:flex;flex-wrap:wrap;gap:8px}
 .notice{background:var(--rose-soft);color:var(--rose);padding:10px 13px;border-radius:9px;margin-bottom:10px}
 .toast{position:fixed;z-index:9;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:var(--paper);padding:8px 14px;border-radius:8px;box-shadow:var(--shadow);max-width:95%;width:max-content;font-size:.88rem}
 @media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 255px}.header-inner,.nav-inner,main{width:calc(100% - 40px)}}
-@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.install-card{grid-column:1/-1}}
-@media(max-width:600px){.header-inner,.nav-inner,main{width:calc(100% - 24px)}.header-inner{min-height:63px;gap:7px}.head-actions{gap:5px}.head-actions .control{min-height:38px;padding:6px 8px}.head-actions .switch-track,.head-actions .control span:not(.switch-track){display:none}.mark{width:36px;height:36px;border-radius:10px}.mark svg{width:21px;height:21px}.identity{gap:6px}h1{font-size:1.05rem}.subtitle{font-size:.71rem}.local{display:none}.tab{padding:8px 2px 9px;font-size:.85rem}main{padding-top:13px}.hero{padding:13px 12px;margin-bottom:12px;gap:6px}.hero h2{font-size:1.24rem}.hero p{font-size:.77rem}.hero .action{padding:6px 8px;font-size:.78rem;gap:4px}.hero .action svg{width:14px;height:14px}.layout{gap:12px}.side{grid-template-columns:minmax(0,1fr);gap:10px}.card-head{padding:10px 8px}.card-head h3{font-size:.89rem}.period{font-size:.8rem;padding:0 2px}.weekday-control .control{padding:4px 5px;font-size:.77rem}.weekday-control .square{width:30px}#view-schedule{--time-column:42px}.time-head,.tick{font-size:.67rem}.tick{right:4px}.schedule-heading{flex-wrap:wrap}.schedule-heading #add{margin-left:auto}.schedule-heading .weekday-control{order:1;width:100%;justify-content:center}.timeline{--hour:clamp(16px,calc((100vh - 310px)/var(--display-hours)),56px);--hour:clamp(16px,calc((100dvh - 310px)/var(--display-hours)),56px)}.timeline{--event-inset:1px}.event{padding:1px 2px;border-left-width:2px}.event strong{font-size:.69rem;white-space:normal;overflow-wrap:anywhere}.event span{display:none}.calendar-grid{padding:0 5px 6px}.calendar-cell{padding:4px 1px;min-height:66px;align-items:center;text-align:center}.calendar-count{font-size:.63rem}.palette{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.header-inner,.nav-inner,main{width:calc(100% - 24px)}.header-inner{min-height:63px;gap:7px}.head-actions{gap:5px}.head-actions .control{min-height:38px;padding:6px 8px}.head-actions .switch-track,.head-actions .control span:not(.switch-track){display:none}.mark{width:36px;height:36px;border-radius:10px}.mark svg{width:21px;height:21px}.identity{gap:6px}h1{font-size:1.05rem}.subtitle{font-size:.71rem}.local{display:none}.tab{padding:8px 2px 9px;font-size:.85rem}main{padding-top:13px}.hero{padding:13px 12px;margin-bottom:12px;gap:6px}.hero h2{font-size:1.24rem}.hero p{font-size:.77rem}.hero .action{padding:6px 8px;font-size:.78rem;gap:4px}.hero .action svg{width:14px;height:14px}.layout{gap:12px}.side{grid-template-columns:minmax(0,1fr);gap:10px}.card-head{padding:10px 8px}.card-head h3{font-size:.89rem}.period{font-size:.8rem;padding:0 2px}.weekday-control .control{padding:4px 5px;font-size:.77rem}.weekday-control .square{width:30px}#view-schedule{--time-column:42px}.time-head,.tick{font-size:.67rem}.tick{right:4px}.schedule-heading{flex-wrap:wrap}.schedule-heading #add{margin-left:auto}.schedule-heading .weekday-control{order:1;width:100%;justify-content:center}.timeline{--hour:clamp(16px,calc((100vh - 310px)/var(--display-hours)),56px);--hour:clamp(16px,calc((100dvh - 310px)/var(--display-hours)),56px)}.timeline{--event-inset:1px}.event{padding:1px 2px;border-left-width:2px}.event strong{font-size:.69rem;white-space:normal;overflow-wrap:anywhere}.event span{display:none}.calendar-grid{padding:0 5px 6px}.calendar-cell{padding:4px 1px;min-height:66px;align-items:center;text-align:center}.calendar-count{font-size:.63rem}.palette{grid-template-columns:repeat(10,minmax(0,1fr))}.absence-toggle strong{font-size:.86rem}.make-slot{gap:5px}.make-index{font-size:.74rem}.make-slot input[type=date]{padding:4px 4px;font-size:.78rem}.make-done{font-size:.66rem;padding:3px 5px}.slot-clear{min-height:38px;min-width:46px;padding:0 11px;font-size:.76rem}.absence-date{font-size:.75rem}
 </style>
 </head>
 <body>
@@ -183,13 +206,12 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
     </div>
     <div class="head-actions">
       <button class="control switch" id="theme" role="switch" aria-checked="false" aria-label="다크 모드"><i data-icon="moon"></i><span id="theme-label">다크 모드</span><span class="switch-track" aria-hidden="true"></span></button>
-      <button class="control" id="settings" aria-label="결석 경고 횟수 설정"><i data-icon="settings"></i><span>결석 경고 설정</span></button>
     </div>
   </div>
   <div class="nav-inner">
     <div class="tabs" role="tablist" aria-label="메인 메뉴">
       <button class="tab" role="tab" id="tab-schedule" aria-controls="view-schedule" aria-selected="true"><i data-icon="grid"></i>시간표</button>
-      <button class="tab" role="tab" id="tab-calendar" aria-controls="view-calendar" aria-selected="false" tabindex="-1"><i data-icon="calendar"></i>결석 체크 달력</button>
+      <button class="tab" role="tab" id="tab-calendar" aria-controls="view-calendar" aria-selected="false" tabindex="-1"><i data-icon="calendar"></i>출결 달력</button>
     </div>
     <p class="local"><i data-icon="shield"></i>이 브라우저에 자동 저장</p>
   </div>
@@ -221,17 +243,12 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
           <div class="section-top"><span class="section-icon" data-icon="clock"></span><h3 id="agenda-title">선택한 날의 일정</h3></div>
           <div class="agenda-list" id="agenda"></div>
         </section>
-        <section class="card install-card" id="install-card">
-          <div class="section-top"><span class="section-icon purple" data-icon="phone"></span><h3>홈 화면에 추가</h3></div>
-          <p class="muted">홈 화면에 추가하여 앱처럼 사용하세요.</p>
-          <button class="control" id="install"><i data-icon="download"></i>앱 설치 안내</button>
-        </section>
       </aside>
     </div>
   </section>
   <section id="view-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
     <div class="hero">
-      <div><h2>결석 체크 달력</h2><p>날짜를 눌러 결석을 표시하세요. 기본 출결은 출석입니다.</p></div>
+      <div><h2>출결 달력</h2><p>날짜를 눌러 결석을 표시하세요. 기본 출결은 출석입니다.</p></div>
       <button class="action primary" id="export"><i data-icon="download"></i>엑셀 달력 받기</button>
     </div>
     <div class="layout">
@@ -254,7 +271,7 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
         </section>
         <section class="card">
           <div class="section-top"><span class="section-icon purple" data-icon="flag"></span><h3>결석 모아보기</h3></div>
-          <p class="muted" id="warning-copy"></p>
+          <p class="muted" id="absence-note" hidden></p>
           <div class="absence-list" id="absence-list"></div>
         </section>
       </aside>
@@ -268,12 +285,13 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
       <label class="field">제목 / 대상자 이름<input name="title" maxlength="80" required placeholder="예: 언어치료 · 김○○"></label>
       <label class="field">반복 요일<select name="day" aria-describedby="single-date"></select></label>
       <p class="muted" id="single-date" hidden></p>
+      <p class="muted" id="once-hint" hidden></p>
       <div class="field-group">
         <label class="field">시작 시간<input name="start" type="text" required maxlength="5" placeholder="09:05" aria-describedby="time-help"></label>
         <label class="field">종료 시간<input name="end" type="text" required maxlength="5" placeholder="10:00" aria-describedby="time-help"></label>
       </div>
       <p class="muted" id="time-help">09:00~20:00 사이에서 1분 단위로 입력하세요.</p>
-      <label class="field">장소 / 메모<textarea name="note" maxlength="400" placeholder="예: 치료실 1"></textarea></label>
+      <label class="field">메모<textarea name="note" maxlength="400" placeholder="예: 어머니 상담 예정"></textarea></label>
       <fieldset><legend>일정 색상</legend><div class="palette" id="palette"></div></fieldset>
       <p class="form-error" id="event-error" role="alert" hidden></p>
     </div>
@@ -283,6 +301,7 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
         <button type="button" class="control delete" id="delete-event-series">반복 일정 삭제</button>
       </div>
       <button type="button" class="control" data-close>취소</button>
+      <button type="button" class="control" id="save-once" hidden>당일만 추가</button>
       <button type="submit" class="control primary">저장</button>
     </div>
   </form>
@@ -295,24 +314,16 @@ legend{font-size:.88rem;font-weight:700;margin-bottom:5px}
   </div>
   <div class="dialog-foot"><button class="control primary" data-close>완료</button></div>
 </dialog>
-<dialog id="settings-dialog" aria-labelledby="settings-title">
-  <form id="settings-form">
-    <div class="dialog-head"><h2 id="settings-title">출결 및 데이터 설정</h2><button type="button" class="control square" data-close aria-label="닫기" data-icon="close"></button></div>
-    <div class="dialog-body">
-      <label class="field">결석 경고 기준 횟수<input type="number" min="1" max="9999" step="1" name="threshold" required></label>
-      <p class="muted">같은 일정의 누적 결석이 기준 횟수 이상이면 경고가 표시됩니다.</p>
-      <div class="settings-buttons">
-        <button type="button" class="control" id="remove-samples">샘플 데이터 삭제</button>
-        <button type="button" class="control delete" id="reset">데이터 전체 초기화</button>
-      </div>
-    </div>
-    <div class="dialog-foot"><button type="button" class="control" data-close>취소</button><button type="submit" class="control primary">저장</button></div>
-  </form>
-</dialog>
-<dialog id="install-dialog" aria-labelledby="install-title">
-  <div class="dialog-head"><h2 id="install-title">홈 화면에 추가</h2><button type="button" class="control square" data-close aria-label="닫기" data-icon="close"></button></div>
-  <div class="dialog-body" id="install-help"></div>
-  <div class="dialog-foot"><button class="control primary" data-close>확인</button></div>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <div class="dialog-head"><h2 id="confirm-title">확인</h2></div>
+  <div class="dialog-body">
+    <p id="confirm-message"></p>
+    <p class="muted" id="confirm-detail" hidden></p>
+  </div>
+  <div class="dialog-foot">
+    <button type="button" class="control" id="confirm-cancel">취소</button>
+    <button type="button" class="control primary" id="confirm-ok">확인</button>
+  </div>
 </dialog>
 <p class="toast" id="toast" role="status" hidden></p>
 <script>
@@ -324,11 +335,9 @@ const icons = {
   grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m6-11v11"/>',
   moon:'<path d="M20.7 14A8.8 8.8 0 0 1 10 3.3 8.8 8.8 0 1 0 20.7 14Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-  settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--paper)"/><circle cx="15" cy="17" r="2.5" fill="var(--paper)"/>',
   shield:'<path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
   activity:'<path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  phone:'<rect x="7" y="2.7" width="10" height="18.6" rx="2"/><path d="M11 18h2"/>',
   download:'<path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/>',flag:'<path d="M5 21V4m0 1c5-5 9 4 14 0v10c-5 4-9-5-14 0"/>',
   close:'<path d="m6 6 12 12M6 18 18 6"/>',check:'<path d="m5 12 4 4L19 6"/>'
 };
@@ -350,7 +359,8 @@ const colors=[
   ['레몬',51],['청록',175],['파랑',219],['자주',292],['산호',10],
   ['연두',88],['올리브',69],['초록',132],['비취',150],['아쿠아',186],
   ['물빛',195],['남색',234],['보라',248],['라일락',279],['자두',312],
-  ['장미',348],['벽돌',1],['주황',20],['호박',39],['황토',59]
+  ['장미',348],['벽돌',1],['주황',20],['호박',39],['황토',59],
+  ['새싹',78],['풀색',108],['청옥',166],['베리',302],['자홍',322]
 ];
 const storageKey='speech-therapy-schedule-v1';
 const pad=n=>String(n).padStart(2,'0');
@@ -371,22 +381,53 @@ function paint(element,index){
 }
 function sampleEvents(){
   const examples=[
-    [0,540,590,'언어 이해 훈련','치료실 1',0],[0,665,715,'말소리 치료','치료실 2',2],
-    [1,570,620,'발음 연습','치료실 1',1],[1,800,850,'이야기 구성','치료실 2',4],
-    [2,540,590,'어휘 확장','치료실 2',3],[2,660,710,'언어 이해 훈련','치료실 1',0],
-    [3,600,650,'의사소통 놀이','치료실 1',2],[3,870,930,'보호자 상담','상담실',5],
-    [4,560,610,'조음 훈련','치료실 2',1],[4,740,790,'문장 만들기','치료실 1',7]
+    [0,540,590,'언어 이해 훈련','',0],[0,665,715,'말소리 치료','',2],
+    [1,570,620,'발음 연습','',1],[1,800,850,'이야기 구성','',4],
+    [2,540,590,'어휘 확장','',3],[2,660,710,'언어 이해 훈련','',0],
+    [3,600,650,'의사소통 놀이','',2],[3,870,930,'보호자 상담','',5],
+    [4,560,610,'조음 훈련','',1],[4,740,790,'문장 만들기','',7]
   ];
   const sampleStart=iso(monday(today()));
   return examples.map(([day,start,end,title,note,color],i)=>({id:'sample-'+i,sample:true,versions:[{since:sampleStart,day,start,end,title,note,color}]}));
 }
 function initial(withSamples){
-  return {events:withSamples?sampleEvents():[],records:{},settings:{dark:false,threshold:3}};
+  return {events:withSamples?sampleEvents():[],records:{},settings:{dark:false,threshold:3},absenceMeta:{}};
+}
+function normalize(data){
+  const saved=data&&typeof data==='object'&&!Array.isArray(data)?data:initial(true);
+  if(!Array.isArray(saved.events))saved.events=[];
+  if(!saved.records||typeof saved.records!=='object'||Array.isArray(saved.records))saved.records={};
+  if(!saved.settings||typeof saved.settings!=='object'||Array.isArray(saved.settings))saved.settings={};
+  if(typeof saved.settings.dark!=='boolean')saved.settings.dark=Boolean(saved.settings.dark);
+  if(!Number.isFinite(saved.settings.threshold)||saved.settings.threshold<1)saved.settings.threshold=3;
+  if(!saved.absenceMeta||typeof saved.absenceMeta!=='object'||Array.isArray(saved.absenceMeta))saved.absenceMeta={};
+  for(const item of saved.events){
+    if(!item||typeof item!=='object')continue;
+    if(!Array.isArray(item.versions))item.versions=[];
+  }
+  /* 예전 기본값('치료실 1', '치료실 2', '상담실' 같은 방 이름)만 지운다. 그 밖의 메모는 그대로 둔다. */
+  const placeNote=/^(치료실\s*\d+|상담실)$/;
+  const cleanNote=value=>typeof value==='string'?value.trim():value;
+  const clearPlaceNote=value=>typeof value==='string'&&placeNote.test(cleanNote(value))?'':value;
+  for(const item of saved.events){
+    for(const version of item.versions){
+      if(version&&typeof version==='object'&&typeof version.note==='string')version.note=clearPlaceNote(version.note);
+    }
+  }
+  for(const records of Object.values(saved.records)){
+    if(!records||typeof records!=='object'||Array.isArray(records))continue;
+    for(const record of Object.values(records)){
+      if(!record||typeof record!=='object')continue;
+      if(typeof record.note==='string')record.note=clearPlaceNote(record.note);
+      if(record.snapshot&&typeof record.snapshot==='object'&&typeof record.snapshot.note==='string')record.snapshot.note=clearPlaceNote(record.snapshot.note);
+    }
+  }
+  return saved;
 }
 let state;
 let storageError=false;
 try {
-  state=JSON.parse(localStorage.getItem(storageKey))??initial(true);
+  state=normalize(JSON.parse(localStorage.getItem(storageKey)));
 } catch {
   state=initial(true);
   storageError=true;
@@ -413,6 +454,37 @@ function notify(message){
   $('toast').hidden=false;
   toastTimer=setTimeout(()=>{$('toast').hidden=true;},2600);
 }
+/* 앱 내 뷰어(Android WebView)에서 window.confirm/alert이 막히는 경우가 있어
+   확인창은 페이지 안의 커스텀 모달로 띄운다. */
+const confirmDialog=$('confirm-dialog');
+let confirmResolve=null;
+function settleConfirm(value){
+  const resolve=confirmResolve;
+  confirmResolve=null;
+  if(confirmDialog.open)confirmDialog.close();
+  if(resolve)resolve(value);
+}
+function askConfirm(options){
+  const {title='확인',message='',detail='',ok='확인',cancel='취소',danger=false}=options??{};
+  if(confirmResolve)return Promise.resolve(false);
+  $('confirm-title').textContent=title;
+  $('confirm-message').textContent=message;
+  const detailEl=$('confirm-detail');
+  detailEl.textContent=detail;
+  detailEl.hidden=!detail;
+  const okButton=$('confirm-ok');
+  okButton.textContent=ok;
+  okButton.classList.toggle('danger',Boolean(danger));
+  okButton.classList.toggle('primary',!danger);
+  $('confirm-cancel').textContent=cancel;
+  confirmDialog.showModal();
+  $('confirm-cancel').focus();
+  return new Promise(resolve=>{confirmResolve=resolve;});
+}
+$('confirm-ok').addEventListener('click',()=>settleConfirm(true));
+$('confirm-cancel').addEventListener('click',()=>settleConfirm(false));
+/* ESC(또는 뒤로가기)로 닫힐 때도 취소로 확정한다. */
+confirmDialog.addEventListener('cancel',event=>{event.preventDefault();settleConfirm(false);});
 function setTheme(){
   const dark=state.settings.dark;
   document.documentElement.dataset.theme=dark?'dark':'light';
@@ -625,6 +697,9 @@ function openEvent(date,event=null,start=firstMinute){
   eventFields.note.value=event?.note??'';
   selectedColor=event?.color??0;
   renderPalette();
+  $('once-hint').hidden=Boolean(event);
+  $('once-hint').textContent='‘당일만 추가’를 누르면 '+fullDate(date)+' 하루에만 일정이 추가돼요.';
+  $('save-once').hidden=Boolean(event);
   $('event-dialog').showModal();
   eventForm.querySelector('.dialog-body').scrollTop=0;
 }
@@ -636,12 +711,15 @@ function changeVersion(item,change){
   item.versions=item.versions.filter(version=>version.since<change.since);
   item.versions.push(change);
 }
-eventForm.onsubmit=event=>{
-  event.preventDefault();
+function eventError(){
   const title=eventFields.title.value.trim();
   const start=minute(eventFields.start.value);
   const end=minute(eventFields.end.value);
-  const error=!title?'제목을 입력하세요.':start<firstMinute||start>=lastMinute?'시작 시간을 09:00부터 19:59 사이로 입력하세요.':end<=firstMinute||end>lastMinute?'종료 시간을 09:01부터 20:00 사이로 입력하세요.':end<=start?'종료 시간을 시작 시간보다 늦게 입력하세요.':'';
+  return !title?'제목을 입력하세요.':start<firstMinute||start>=lastMinute?'시작 시간을 09:00부터 19:59 사이로 입력하세요.':end<=firstMinute||end>lastMinute?'종료 시간을 09:01부터 20:00 사이로 입력하세요.':end<=start?'종료 시간을 시작 시간보다 늦게 입력하세요.':'';
+}
+function saveEvent(onceOnly=false){
+  if(onceOnly&&editing.event)return;
+  const error=eventError();
   if(error){
     const message=$('event-error');
     message.textContent=error;
@@ -649,10 +727,12 @@ eventForm.onsubmit=event=>{
     message.scrollIntoView({block:'nearest'});
     return;
   }
-  const once=eventFields.day.value==='once';
+  const start=minute(eventFields.start.value);
+  const end=minute(eventFields.end.value);
+  const once=onceOnly||eventFields.day.value==='once';
   const day=once?null:Number(eventFields.day.value);
   const since=iso(once||editing.event?editing.date:monday(editing.date));
-  const entry={since,day,start,end,title,note:eventFields.note.value.trim(),color:selectedColor};
+  const entry={since,day,start,end,title:eventFields.title.value.trim(),note:eventFields.note.value.trim(),color:selectedColor};
   if(editing.event){
     const item=state.events.find(item=>item.id===editing.event.id);
     const cutoff=item.versions.at(-1);
@@ -664,28 +744,55 @@ eventForm.onsubmit=event=>{
   }
   save();
   $('event-dialog').close();
-  if(!once&&editing.event&&weekday(editing.date)>day){
-    week=addDays(monday(editing.date),7);
+  if(once){
+    week=monday(editing.date);
+    activeDay=Math.min(weekday(editing.date),workdays.length-1);
+  }else{
+    if(editing.event&&weekday(editing.date)>day)week=addDays(monday(editing.date),7);
+    activeDay=day;
   }
-  activeDay=once?weekday(editing.date):day;
   renderWeek();
-  notify('일정을 저장했습니다.');
+  renderCalendar();
+  notify(onceOnly?'선택한 날짜 하루만 일정을 추가했습니다.':'일정을 저장했습니다.');
+}
+eventForm.onsubmit=event=>{
+  event.preventDefault();
+  saveEvent(false);
 };
+$('save-once').onclick=()=>saveEvent(true);
 function finishEventDeletion(message){
   $('event-dialog').close();
   renderWeek();
   renderCalendar();
   notify(message);
 }
-$('delete-event-day').onclick=()=>{
-  if(!window.confirm(fullDate(editing.date)+' 일정과 출결을 삭제할까요?'))return;
-  removeOccurrence(editing.event);
+$('delete-event-day').onclick=async()=>{
+  const targetDate=editing.date;
+  const targetEvent=editing.event;
+  const ok=await askConfirm({
+    title:'일정 삭제',
+    message:fullDate(targetDate)+' 일정과 출결을 삭제할까요?',
+    detail:'이 날짜의 일정과 출결 기록이 함께 삭제됩니다.',
+    ok:'삭제',
+    danger:true
+  });
+  if(!ok)return;
+  removeOccurrence(targetEvent);
   finishEventDeletion('선택한 날짜의 일정을 삭제했습니다.');
 };
-$('delete-event-series').onclick=()=>{
-  const since=iso(editing.date);
-  if(!window.confirm(fullDate(editing.date)+'부터 이 반복 일정과 해당 출결을 삭제할까요? 이전 기록은 보존됩니다.'))return;
-  const item=state.events.find(item=>item.id===editing.event.id);
+$('delete-event-series').onclick=async()=>{
+  const targetDate=editing.date;
+  const targetEvent=editing.event;
+  const since=iso(targetDate);
+  const ok=await askConfirm({
+    title:'반복 일정 삭제',
+    message:fullDate(targetDate)+'부터 이 반복 일정과 해당 출결을 삭제할까요?',
+    detail:'이전 기록은 보존됩니다.',
+    ok:'삭제',
+    danger:true
+  });
+  if(!ok)return;
+  const item=state.events.find(item=>item.id===targetEvent.id);
   changeVersion(item,{since,deleted:true});
   for(const [date,records] of Object.entries(state.records)){
     if(date>=since) delete records[item.id];
@@ -731,33 +838,173 @@ function renderCalendar(){
     grid.append(button);
   }
   $('month-metrics').innerHTML=metricsHtml(metrics(rows));
-  renderAbsences(rows);
+  renderAbsences();
 }
-function renderAbsences(monthRows){
-  const threshold=state.settings.threshold;
-  const prefix=iso(month).slice(0,7);
+const expandedAbsences=new Set();
+function absenceMeta(id){
+  let meta=state.absenceMeta[id];
+  if(!meta||typeof meta!=='object'||Array.isArray(meta))meta=state.absenceMeta[id]={};
+  if(!Array.isArray(meta.makes))meta.makes=[];
+  if(!Array.isArray(meta.clearedDates))meta.clearedDates=[];
+  return meta;
+}
+function absenceGroups(){
   const groups=new Map();
   for(const [date,records] of Object.entries(state.records).sort(([a],[b])=>a.localeCompare(b))){
     if(weekday(new Date(date+'T12:00:00'))>=workdays.length)continue;
     for(const [id,record] of Object.entries(records)){
       if(record.deleted||!record.absent||!record.snapshot)continue;
-      if(!groups.has(id))groups.set(id,{total:0,dates:[]});
+      if(!groups.has(id))groups.set(id,{id,title:record.snapshot.title,dates:[]});
       const group=groups.get(id);
-      group.total++;
+      group.dates.push(date);
       group.title=record.snapshot.title;
-      if(date.startsWith(prefix))group.dates.push(Number(date.slice(-2))+'일');
     }
   }
-  const liveNames=new Map(monthRows.map(event=>[event.id,event.title]));
-  const shown=[...groups].filter(([,group])=>group.dates.length||group.total>=threshold);
-  shown.sort(([,a],[,b])=>b.total-a.total||a.title.localeCompare(b.title,'ko'));
-  $('warning-copy').textContent='누적 '+threshold+'회 이상이면 경고가 표시됩니다.';
-  $('absence-list').innerHTML=shown.length?shown.map(([id,group])=>
-    `<div class="absence-entry"><div class="row"><strong>${encode(liveNames.get(id)??group.title)}</strong><span class="badge">누적 ${group.total}회</span></div>
-    <p class="muted">선택한 달 ${group.dates.length}회${group.dates.length?' · '+group.dates.join(', '):''}</p>
-    ${group.total>=threshold?'<p><span class="badge warning">🚨 결석 '+threshold+'회 이상</span></p>':''}</div>`
-  ).join(''):'<p class="empty">표시할 결석 기록이 없어요.</p>';
+  return groups;
 }
+function liveTitle(id){
+  const item=state.events.find(item=>item.id===id);
+  if(!item)return null;
+  const version=versionOn(item,iso(today()));
+  return version&&!version.deleted?version.title:null;
+}
+const makeDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:'';
+function absenceDateLabel(date){
+  const year=Number(date.slice(0,4));
+  const month=Number(date.slice(5,7));
+  const day=Number(date.slice(8,10));
+  const shortYear=String(year).slice(-2);
+  return shortYear+'년 '+month+'월 '+day+'일';
+}
+function renderAbsences(){
+  const groupMap=absenceGroups();
+  const items=[];
+  for(const group of groupMap.values()){
+    const meta=absenceMeta(group.id);
+    const dates=group.dates.filter(date=>!meta.clearedDates.includes(date));
+    const total=dates.length;
+    if(total<1)continue;
+    const slots=Math.max(total,meta.makes.length);
+    const makes=Array.from({length:slots},(_,index)=>{
+      const make=meta.makes[index];
+      const date=makeDate(make?.date);
+      return {date,done:Boolean(date&&make?.done)};
+    });
+    items.push({group,total,makes,dates});
+  }
+  const nameOf=item=>liveTitle(item.group.id)??item.group.title??'';
+  items.sort((a,b)=>b.total-a.total||nameOf(a).localeCompare(nameOf(b),'ko'));
+  const note=$('absence-note');
+  const clearedAny=Object.values(state.absenceMeta).some(meta=>meta&&Array.isArray(meta.clearedDates)&&meta.clearedDates.length>0);
+  note.hidden=!clearedAny;
+  note.textContent=clearedAny?'‘지움’한 결석은 달력의 출결 기록에 그대로 남습니다.':'';
+  const list=$('absence-list');
+  if(!items.length){
+    list.innerHTML='<p class="empty">표시할 결석 기록이 없어요.</p>';
+    return;
+  }
+  list.innerHTML=items.map(({group,total,makes,dates},index)=>{
+    const name=nameOf({group});
+    const open=expandedAbsences.has(group.id);
+    const doneCount=makes.filter(make=>make.done).length;
+    const allDone=makes.some(make=>make.date)&&makes.every(make=>!make.date||make.done);
+    const datesHtml=dates.map((date,slot)=>'<span class="absence-date" title="'+date+'">'+
+      '<span class="absence-date-no" aria-hidden="true">'+(slot+1)+'</span>'+absenceDateLabel(date)+'</span>').join('');
+    const slotsHtml=makes.map((make,slot)=>'<div class="make-slot'+(make.done?' done':'')+'">'+
+      '<span class="make-index">'+(slot+1)+'회차</span>'+
+      '<input type="date" data-make="'+slot+'" value="'+make.date+'" aria-label="'+encode(name)+' 보강 '+(slot+1)+'회차 날짜">'+
+      '<span class="make-tools"><em class="make-done"'+(make.done?'':' hidden')+'>완료</em>'+
+      '<button type="button" class="slot-clear" data-make-clear="'+slot+'" aria-label="'+encode(name)+' '+(slot+1)+'회차 지움'+(dates[slot]?' ('+absenceDateLabel(dates[slot])+' 결석)':'')+'">지움</button></span></div>').join('');
+    return '<div class="absence-entry" data-id="'+encode(group.id)+'">'+
+      '<div class="absence-head">'+
+        '<button type="button" class="absence-toggle" aria-expanded="'+open+'" aria-controls="absence-detail-'+index+'"><span class="absence-caret" aria-hidden="true">▸</span><strong>'+encode(name)+'</strong></button>'+
+        '<div class="absence-badges"><span class="badge">누적 '+total+'회</span>'+(doneCount?'<span class="badge made">보강 '+doneCount+'회</span>':'')+'</div>'+
+      '</div>'+
+      '<p class="absence-dates" aria-label="'+encode(name)+' 누적 결석 날짜">'+datesHtml+'</p>'+
+      '<div class="absence-detail" id="absence-detail-'+index+'"'+(open?'':' hidden')+'>'+
+        '<p class="field-label">보강 예정 날짜 <span class="muted">(누적 '+total+'회)</span></p>'+
+        '<div class="make-grid">'+slotsHtml+'</div>'+
+        '<div class="absence-actions"><button type="button" class="control" data-make-complete>'+(allDone?'보강 완료 취소':'보강 완료')+'</button></div>'+
+      '</div></div>';
+  }).join('');
+}
+$('absence-list').addEventListener('click',async event=>{
+  const entry=event.target.closest('.absence-entry');
+  if(!entry)return;
+  const id=entry.dataset.id;
+  if(event.target.closest('.absence-toggle')){
+    const open=!expandedAbsences.has(id);
+    if(open)expandedAbsences.add(id);else expandedAbsences.delete(id);
+    entry.querySelector('.absence-detail').hidden=!open;
+    entry.querySelector('.absence-toggle').setAttribute('aria-expanded',String(open));
+    return;
+  }
+  if(event.target.closest('.slot-clear')){
+    /* 펼침/접힘 동작과 겹치지 않게 이벤트를 여기서 끝낸다 */
+    event.stopPropagation();
+    const button=event.target.closest('.slot-clear');
+    const slot=Number(button.dataset.makeClear);
+    const group=absenceGroups().get(id);
+    const meta=absenceMeta(id);
+    const name=liveTitle(id)??group?.title??'';
+    const pending=group?group.dates.filter(date=>!meta.clearedDates.includes(date)):[];
+    /* 회차와 결석 날짜는 오래된 순서대로 1:1로 짝지어진다. */
+    const target=pending[slot];
+    const make=meta.makes[slot];
+    if(!target&&!(make&&make.date)){notify('이 회차에 지울 기록이 없어요.');return;}
+    const ok=await askConfirm(target?{
+      title:'결석 1건 지움',
+      message:name+' '+(slot+1)+'회차 결석('+absenceDateLabel(target)+')을 결석 모아보기에서 지울까요?',
+      detail:(make&&make.date?'보강 '+(slot+1)+'회차에 입력한 날짜도 함께 지워지고, ':'')+'달력의 월별 출결 기록은 그대로 남습니다.',
+      ok:'지움',
+      danger:true
+    }:{
+      title:'보강 날짜 지움',
+      message:name+' '+(slot+1)+'회차 보강 날짜를 지울까요?',
+      detail:'결석 날짜와 달력의 월별 출결 기록은 그대로 남습니다.',
+      ok:'지움',
+      danger:true
+    });
+    if(!ok)return;
+    const fresh=absenceMeta(id);
+    if(target)fresh.clearedDates=[...new Set([...fresh.clearedDates,target])];
+    /* 누른 회차의 보강 날짜/완료 상태만 함께 없앤다(뒤 회차가 앞으로 당겨져 짝이 유지된다). */
+    if(slot<fresh.makes.length)fresh.makes.splice(slot,1);
+    /* 결석이 다 정리된 아동은 목록에서 사라지므로 펼침 상태도 지운다. */
+    const stillPending=(absenceGroups().get(id)?.dates??[]).filter(date=>!fresh.clearedDates.includes(date)).length;
+    if(!stillPending)expandedAbsences.delete(id);
+    save();
+    renderAbsences();
+    notify(target?'결석 1건을 목록에서 지웠습니다. 달력 출결은 그대로예요.':'보강 날짜를 지웠습니다.');
+    return;
+  }
+  if(event.target.closest('[data-make-complete]')){
+    const inputs=[...entry.querySelectorAll('.make-grid input[data-make]')];
+    const filled=inputs.map(input=>({index:Number(input.dataset.make),date:makeDate(input.value)})).filter(item=>item.date);
+    if(!filled.length){notify('보강 날짜를 먼저 입력해 주세요.');return;}
+    const meta=absenceMeta(id);
+    for(const {index,date} of filled){
+      const prev=meta.makes[index];
+      meta.makes[index]={date,done:Boolean(prev&&prev.date===date&&prev.done)};
+    }
+    const allDone=filled.every(({index})=>meta.makes[index].done);
+    for(const {index} of filled)meta.makes[index].done=!allDone;
+    save();
+    renderAbsences();
+    notify(allDone?'보강 완료를 취소했습니다.':'보강 '+filled.length+'회를 완료로 표시했습니다.');
+  }
+});
+$('absence-list').addEventListener('change',event=>{
+  const input=event.target.closest('input[type=date][data-make]');
+  if(!input)return;
+  const meta=absenceMeta(input.closest('.absence-entry').dataset.id);
+  const index=Number(input.dataset.make);
+  const date=makeDate(input.value);
+  const prev=meta.makes[index];
+  meta.makes[index]={date,done:Boolean(date&&prev&&prev.date===date&&prev.done)};
+  save();
+  renderAbsences();
+});
 function moveMonth(offset){
   month=new Date(month.getFullYear(),month.getMonth()+offset,1);
   renderCalendar();
@@ -801,8 +1048,15 @@ function renderAttendance(){
       list.children[index].querySelector('button').focus();
     };
     remove.setAttribute('aria-label',event.title+' 삭제');
-    remove.onclick=()=>{
-      if(!window.confirm(fullDate(openDate)+' 일정과 출결을 삭제할까요?'))return;
+    remove.onclick=async()=>{
+      const ok=await askConfirm({
+        title:'일정 삭제',
+        message:fullDate(openDate)+' 일정과 출결을 삭제할까요?',
+        detail:'이 날짜의 일정과 출결 기록이 함께 삭제됩니다.',
+        ok:'삭제',
+        danger:true
+      });
+      if(!ok)return;
       const index=[...list.children].indexOf(card);
       removeOccurrence(event);
       renderAttendance();
@@ -931,65 +1185,7 @@ $('export').onclick=()=>{
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
-const settingsForm=$('settings-form');
-$('settings').onclick=()=>{
-  settingsForm.elements.threshold.value=state.settings.threshold;
-  $('remove-samples').disabled=!state.events.some(item=>item.sample);
-  $('settings-dialog').showModal();
-};
-settingsForm.onsubmit=event=>{
-  event.preventDefault();
-  state.settings.threshold=Number(settingsForm.elements.threshold.value);
-  save();
-  $('settings-dialog').close();
-  renderCalendar();
-  notify('결석 경고 기준을 저장했습니다.');
-};
-$('remove-samples').onclick=()=>{
-  if(!window.confirm('샘플 일정과 샘플 출결 기록을 삭제할까요?'))return;
-  const sampleIds=state.events.filter(item=>item.sample).map(item=>item.id);
-  state.events=state.events.filter(item=>!item.sample);
-  for(const records of Object.values(state.records)){
-    for(const id of sampleIds)delete records[id];
-  }
-  $('remove-samples').disabled=true;
-  save();
-  renderWeek();
-  renderCalendar();
-  notify('샘플 데이터를 삭제했습니다.');
-};
-$('reset').onclick=()=>{
-  if(!window.confirm('이 브라우저에 저장된 모든 일정, 출결, 설정을 지울까요? 삭제한 데이터는 복구할 수 없습니다.'))return;
-  state=initial(false);
-  save();
-  setTheme();
-  $('settings-dialog').close();
-  renderWeek();
-  renderCalendar();
-  notify('데이터를 초기화했습니다.');
-};
 document.querySelectorAll('[data-close]').forEach(button=>{button.onclick=()=>button.closest('dialog').close();});
-let installPrompt;
-window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();
-  installPrompt=event;
-  $('install').innerHTML=icon('download')+' 앱 설치';
-});
-const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-$('install-card').hidden=Boolean(isInstalled());
-window.addEventListener('appinstalled',()=>{$('install-card').hidden=true;installPrompt=null;});
-$('install').onclick=async()=>{
-  if(installPrompt){
-    const prompt=installPrompt;
-    installPrompt=null;
-    $('install').innerHTML=icon('download')+' 앱 설치 안내';
-    try{await prompt.prompt();return;}catch{}
-  }
-  $('install-help').innerHTML=location.protocol==='file:'
-    ?'<p>내려받은 HTML은 브라우저에서 바로 사용할 수 있어요. 홈 화면에 앱으로 추가하려면 배포 주소를 스마트폰 브라우저에서 열어 주세요.</p>'
-    :'<p><strong>iPhone · Safari</strong><br>공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.</p><p><strong>Android · Chrome</strong><br>브라우저 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요.</p>';
-  $('install-dialog').showModal();
-};
 if('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('서비스 워커 등록 실패',error));});
 }
